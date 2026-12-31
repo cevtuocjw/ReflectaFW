@@ -167,6 +167,14 @@
   <p data-lang="en">The base block's four 18-byte descriptors carry monitor name and serial string; both are rewritten along with the PNP ID and product code. The CEA-861 extension gets a second Video Data Block: <code>40 06 1F 13 20 21 22 05</code> (tag 2, length 6, VICs 31/19/32/33/34/5). The DTD is moved to the new block end and <code>dtd_offset</code> is updated (31→38 for the two DP blocks, 49→56 for the HDMI block). Both checksum bytes are recomputed so each 128-byte block sums to 0.</p>
   <p data-lang="zh">base 块内四个 18 字节描述符中的显示器名与序列号字符串连同 PNP ID、产品码一并改写。CEA-861 扩展块追加第二组 Video Data Block：<code>40 06 1F 13 20 21 22 05</code>（tag 2，长度 6，VIC 31/19/32/33/34/5）；DTD 移到新块之后并更新 <code>dtd_offset</code>（两份 DP 块 31→38，HDMI 块 49→56），重算校验字节使每个 128 字节块之和为 0。</p>
 
+  <h3 data-lang="en">Design notes &amp; analysis</h3><h3 data-lang="zh">设计说明与分析</h3>
+  <p data-lang="en"><b>Why brightness 10.</b> Reflective LCDs are read in ambient light; at a low default the panel stays comfortable for long sessions, and the boot hook makes the value explicit rather than relying on the parameter table alone.</p>
+  <p data-lang="en"><b>Why extra timings.</b> The stock timing list only carried 480p/720p60/1080p60. Adding 720p50 and 1080p24/25/30/50/1080i60 lets common media rates fit without dropping frames; the CEA block was extended in place and the DTD moved, keeping every checksum valid.</p>
+  <p data-lang="en"><b>What is experimental.</b> The runtime layer (reading mode, memory, timed dimming, PWM, input lock, custom VCP) is hand-assembled 8051 code placed in free flash; its XDATA addresses and dispatch points are static estimates and have not been validated on hardware. Treat the base data edits as stable and the runtime layer as a prototype.</p>
+  <p data-lang="zh"><b>为什么默认亮度是 10。</b>反射屏在环境光下阅读，默认低亮度更耐看；启动钩子直接从常量取值，避免只依赖参数表一个字节。</p>
+  <p data-lang="zh"><b>为什么扩展时序。</b>原始模式列表只有 480p / 720p60 / 1080p60。加入 720p50 与 1080p24/25/30/50、1080i60 可覆盖常见片源帧率；CEA 块在原位扩展并后移 DTD，所有校验和保持有效。</p>
+  <p data-lang="zh"><b>哪些是实验性的。</b>运行时层（阅读模式、亮度记忆、定时降亮、PWM、输入锁定、自定义 VCP）是写入空闲 flash 的手工汇编 8051 代码，其 XDATA 地址与分发入口为静态推断，未在硬件上验证。请把基础数据改动视为稳定，把运行时层视为原型。</p>
+
   <div class="warn" id="risk">
     <b data-lang="en">⚠ Risk notice</b><b data-lang="zh">⚠ 风险提示</b>
     <p data-lang="en">Flashing firmware carries risk: an interrupted write or a wrong image can leave the monitor unable to boot. This is an experimental build. Unless you fully understand and accept the risk, please do not attempt to flash it.</p>
