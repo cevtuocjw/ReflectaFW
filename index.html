@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReflectaFW — Firmware for reflective LCD monitors</title>
 <meta name="description" content="ReflectaFW — a standalone firmware build for reflective LCD (RLCD) monitors on the Realtek RTD2556 platform.">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.png?v=2">
 <meta property="og:title" content="ReflectaFW">
 <meta property="og:description" content="A standalone firmware build for reflective LCD (RLCD) monitors.">
-<meta property="og:image" content="https://reflectafw.cevtuo.com/assets/cover.png">
+<meta property="og:image" content="https://reflectafw.cevtuo.com/assets/cover.png?v=2">
 <style>
   :root{--ink:#111;--muted:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f4}
   *{box-sizing:border-box}
@@ -55,6 +55,11 @@
   code{font:12.5px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border:1px solid var(--line)}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  .screens{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 8px}
+  .screens figure{margin:0;border:1px solid var(--line);background:var(--soft)}
+  .screens img{display:block;width:100%;height:auto}
+  .screens figcaption{font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line)}
+  @media(max-width:640px){.screens{grid-template-columns:1fr}}
   html[data-lang="en"] [data-lang="zh"]{display:none}
   html[data-lang="zh"] [data-lang="en"]{display:none}
 </style>
@@ -64,6 +69,7 @@
   <a class="mark" href="#top" aria-label="ReflectaFW">RF</a>
   <a class="brand" href="#top">ReflectaFW</a>
   <nav aria-label="Main">
+    <a href="#screens" data-lang="en">Screens</a><a href="#screens" data-lang="zh">截图</a>
     <a href="#features" data-lang="en">Features</a><a href="#features" data-lang="zh">功能</a>
     <a href="#inside" data-lang="en">Inside</a><a href="#inside" data-lang="zh">内部实现</a>
     <a href="#specs" data-lang="en">Specs</a><a href="#specs" data-lang="zh">规格</a>
@@ -89,6 +95,14 @@
   <p data-lang="en">Everything in the image is stored in the monitor's single SPI NOR flash. The image is built from the ground up for this board: three EDID copies, the DDC capability string, a parameter table, an OSD glyph atlas and two small code hooks are all patched in place, with checksums recalculated after every table edit.</p>
   <p data-lang="zh">ReflectaFW 是面向 Realtek RTD2556 缩放芯片平台 RLCD 显示器的独立固件镜像，大小 1,048,576 字节。整体为黑白极简风格：克制的 <b>RF</b> 开机标记、低默认亮度、自有显示身份，以及一层用于阅读与功耗控制的小型运行时逻辑。</p>
   <p data-lang="zh">镜像全部内容存放在显示器单颗 SPI NOR flash 中：三份 EDID 副本、DDC 能力字符串、参数默认表、OSD 字形图集与两处代码钩子均在原地址区间内改写，并在每次修改表项后重算校验和。</p>
+
+  <h2 id="screens" data-lang="en">Screens</h2><h2 id="screens" data-lang="zh">页面截图</h2>
+  <div class="screens">
+    <figure><img src="assets/shots/site-en.png?v=2" alt="ReflectaFW site — English home" loading="lazy"><figcaption>site-en · English home (default)</figcaption></figure>
+    <figure><img src="assets/shots/site-zh.png?v=2" alt="ReflectaFW 站点 — 中文首页" loading="lazy"><figcaption>site-zh · 中文首页（切换）</figcaption></figure>
+    <figure><img src="assets/shots/site-inside.png?v=2" alt="Inside the image section" loading="lazy"><figcaption>site-inside · Inside the image</figcaption></figure>
+    <figure><img src="assets/shots/site-mobile.png?v=2" alt="ReflectaFW mobile view" loading="lazy"><figcaption>site-mobile · 390px</figcaption></figure>
+  </div>
 
   <h2 id="features" data-lang="en">Features</h2><h2 id="features" data-lang="zh">功能明细</h2>
   <ul class="feat">
@@ -212,7 +226,8 @@
     document.title = lang==='zh' ? 'ReflectaFW — 反射式 LCD 显示器固件' : 'ReflectaFW — Firmware for reflective LCD monitors';
   }
   btn.addEventListener('click',function(){ set(root.getAttribute('data-lang')==='en'?'zh':'en'); });
-  set('en');
+  var q=new URLSearchParams(location.search).get('lang');
+  set(q==='zh'?'zh':'en');
 })();
 </script>
 </body>
